@@ -1,0 +1,5 @@
+[submodule "moduleapp"]
+	path = android
+	url = ssh://10.60.242.20:29419/ModuleApp
+	branch = dev_opk
+	ignore = all

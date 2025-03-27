@@ -1,0 +1,110 @@
+{
+    "name": "",
+    "version": "",
+    "appid": "",
+    "coreTarget": "1.0",
+    "opkType": "plugin",
+    "private": true,
+    "commitId": "",
+    "scripts": {
+        "start": "react-native start",
+        "hotReload": "adb reverse tcp:8081 tcp:8081 && adb shell input text \"RR\"",
+        "devMenu": "adb shell input keyevent 82",
+        "cleanupRN": "react-native start --reset-cache",
+        "cleanupAndroid": "cd android && ./gradlew clean",
+        "cleanupAndroidForWin": "cd android && gradlew clean",
+        "runAndroidDebug": "react-native run-android",
+        "runAndroidRelease": "react-native run-android --variant Release",
+        "prebuildAndroidRelease": "npm run cleanupAndroid",
+        "buildAndroidRelease": "cd android && ./gradlew assembleRelease",
+        "buildAndroidReleaseForWin": "cd android && gradlew assembleRelease",
+        "killApp": "adb shell am force-stop  com.ainirobot.moduleapp",
+        "openApp": "adb shell am start -n com.ainirobot.moduleapp/com.ainirobot.moduleapp.MainActivity",
+        "switchCharacterReact": "adb shell am broadcast -a com.ainirobot.moduleapp.SWITCH_CHARACTER --es name \"react\"",
+        "switchCharacterCommon": "adb shell am broadcast -a com.ainirobot.moduleapp.SWITCH_CHARACTER --es name \"common\"",
+        "switchRomOpk": "adb shell am broadcast -a com.ainirobot.moduleapp.SWITCH_CHARACTER --es name \"system_bf6d2b672273c7369fa557efd61d7a07\"",
+        "VerifyCode": "node_modules/.bin/eslint --fix app/**/*.{js,ts,tsx}",
+        "pack": "orionos-cli pack --multiBundle false --extraEnable true --type plugin ",
+        "mkOutput": "mkdir bundle_output",
+        "buildManifest": "react-native bundle --platform android --dev false --entry-file ./platformIndex.js --bundle-output ./bundle_output/platform.android.bundle --assets-dest ./bundle_output/res/ --config ./platform.config.js --verbose",
+        "buildBundle": "react-native bundle --platform android true --dev false --entry-file ./index.js --bundle-output ./bundle_output/biz.android.bundle --assets-dest ./bundle_output/res/ --config ./plugin.config.js",
+        "pushBundle": "python3 ../opk_push_bundle.py system_bf6d2b672273c7369fa557efd61d7a07",
+        "runBundle": "npm run buildBundle && npm run pushBundle && npm run killApp && npm run openApp",
+        "runBundleMac": "npm run buildBundle && npm run pushBundle && ./killSandbox.sh",
+        "rb": "python3 sync_version.py && npm run runBundle",
+        "rbc": "npm run runBundleMac"
+    },
+    "dependencies": {
+        "acorn": "8.8.2",
+        "eslint-plugin-orion-os": "^0.8.0",
+        "metro-react-native-babel-preset": "0.59.0",
+        "orionos-eve-core": "2.64.0",
+        "react-native-i18n": "2.0.15",
+        "react-native-image-zoom-viewer": "2.2.26",
+        "react-native-intent-launcher": "0.2.1",
+        "react-native-snap-carousel": "3.8.0",
+        "react-native-swiper": "1.5.14",
+        "rn-viewpager": "1.2.9"
+    },
+    "devDependencies": {
+        "@babel/core": "7.4.5",
+        "@babel/plugin-proposal-class-properties": "7.4.4",
+        "@babel/plugin-proposal-decorators": "7.4.4",
+        "@babel/preset-env": "7.4.5",
+        "@babel/preset-react": "7.0.0",
+        "@babel/runtime": "7.4.5",
+        "@types/jest": "24.0.13",
+        "@types/react": "16.8.21",
+        "@types/react-native": "0.57.65",
+        "@types/react-test-renderer": "16.8.1",
+        "babel-eslint": "10.0.1",
+        "babel-jest": "24.8.0",
+        "eslint": "5.16.0",
+        "eslint-config-koot": "0.1.0",
+        "jest": "24.8.0",
+        "jsc-android": "236355.1.1",
+        "lint-staged": "8.1.6",
+        "metro-react-native-babel-preset": "0.59.0",
+        "prettier": "1.17.0",
+        "react-native-typescript-transformer": "1.2.12",
+        "react-test-renderer": "16.8.3",
+        "ts-jest": "24.0.0",
+        "typescript": "3.9.9"
+    },
+    "jest": {
+        "jest": {
+            "preset": "react-native",
+            "moduleFileExtensions": [
+                "ts",
+                "tsx",
+                "js"
+            ],
+            "transform": {
+                "^.+\\.(js)$": "<rootDir>/node_modules/babel-jest",
+                "\\.(ts|tsx)$": "<rootDir>/node_modules/ts-jest/preprocessor.js"
+            },
+            "testRegex": "(/__tests__/.*|\\.(test|spec))\\.(ts|tsx|js)$",
+            "testPathIgnorePatterns": [
+                "\\.snap$",
+                "<rootDir>/node_modules/"
+            ],
+            "cacheDirectory": ".jest/cache"
+        }
+    },
+    "husky": {
+        "hooks": {
+            "pre-commit": "lint-staged"
+        }
+    },
+    "lint-staged": {
+        "*.{js,jsx,ts,tsx,cjs,mjs}": [
+            "node_modules/.bin/eslint --fix app/**/*.{js,ts,tsx}",
+            "prettier --write",
+            "git add"
+        ],
+        "*.{json,md,css,less,sass,scss}": [
+            "prettier --write",
+            "git add"
+        ]
+    }
+}
