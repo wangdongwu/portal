@@ -19,15 +19,12 @@ import React from 'react';
 import { DataCenterUtils, DataCenter } from 'orionos-eve-core';
 import { FeatureConfig } from './base/config/FeatureConfig';
 import { WakeUpScreen } from './biz/wakeup/WakeUpScreen';
-import {BuildVersion} from "../BuildVersion";
 
 export class App extends React.Component {
 
     public constructor(props: any) {
         super(props);
         console.log('BaseScene', 'BaseScene constructor ***!!!!' + JSON.stringify(this.props));
-
-        console.log('Opk Init', BuildVersion.id + " : " + BuildVersion.version);
 
         FeatureConfig.load();
         DataCenter.init();

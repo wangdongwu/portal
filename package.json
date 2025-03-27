@@ -1,7 +1,7 @@
 {
-    "name": "",
-    "version": "",
-    "appid": "",
+    "name": "custom-portal",
+    "version": "1.0.0",
+    "appid": "68a0bbfe8d4994568881f7162c8fa471",
     "coreTarget": "1.0",
     "opkType": "plugin",
     "private": true,

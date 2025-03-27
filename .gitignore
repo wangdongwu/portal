@@ -29,3 +29,4 @@ dist/
 /platform.config.js
 /platformIndex.js
 /bundle_output/
+common_manifest.txt
