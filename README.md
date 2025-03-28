@@ -29,7 +29,20 @@ npm login --registry=https://npm.ainirobot.com/repository/eve-group/
 
 ## 打包
 ```shell
+# step1. 打包, 打包产物是 `dist/*.opk`
 npm run pack
+
+# step2. 将 dist 目录下的打包产物 .opk 文件上传到机器人
+adb push /[项目根目录]/dist/*略*.opk /sdcard/robot/rndata/debug.opk
+
+# step3. [针对豹小秘2]安装opk, 下面这行原封不动
+adb shell am broadcast -a com.ainirobot.remotecontrolservice.rninstallfinish --es path /sdcard/robot/rndata/debug.opk  --es id "system_a111fbbbb02ec018d4ad79d1d63c7222"
+
+# 卸载opk , 其中 68a0bbfe8d4994568881f7162c8fa471 是 本项目opk 的 appid 
+adb shell am broadcast -a com.ainirobot.uninstall.plugin --es appid "68a0bbfe8d4994568881f7162c8fa471"
+
+# 查看当前opk安装后再磁盘上的文件列表
+adb shell ls -lha /sdcard/robot/rndata/68a0bbfe8d4994568881f7162c8fa471/
 ```
 
-打包产物是 `dist/*.opk`
+可以直接执行当前目录的 `pack.sh` 脚本(内含 打包 && 环境检测 && 设备检测 && 上传机器人 && 卸载旧包 && 安装新包 的流水线逻辑, 该脚本仅支持mac系统) 完成批处理操作.
