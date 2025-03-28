@@ -46,3 +46,12 @@ adb shell ls -lha /sdcard/robot/rndata/68a0bbfe8d4994568881f7162c8fa471/
 ```
 
 可以直接执行当前目录的 `pack.sh` 脚本(内含 打包 && 环境检测 && 设备检测 && 上传机器人 && 卸载旧包 && 安装新包 的流水线逻辑, 该脚本仅支持mac系统) 完成批处理操作.
+
+## 参考资料
+
+自定义首页教程  
+https://doc.orionstar.com/blog/knowledge-base/%E8%AE%BE%E7%BD%AEopk%E4%B8%BA%E9%A6%96%E9%A1%B5/
+
+opk发布与迭代教程    
+https://doc.orionstar.com/blog/knowledge-base/%E5%8F%91%E5%B8%83%E4%B8%8E%E8%BF%AD%E4%BB%A3/
+

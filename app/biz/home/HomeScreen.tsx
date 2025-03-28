@@ -26,7 +26,7 @@ export class HomeScreen extends Component<HomeProps> {
 
     public constructor(props: HomeProps) {
         super(props);
-        console.log(TAG, "HomeScreen init");
+        console.log(TAG, "HomeScreen init" , "自定义Portal生效");
     }
 
     public setActions = (homeAction: HomeViewModel): void => {
