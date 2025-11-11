@@ -12,7 +12,8 @@ import { WakeKnowPeopleToast } from './WakeKnowPeopleToast';
 import { QRCodeView } from "../control/QRCodeView";
 import { MsgBoxButton } from './MsgBoxButton';
 import {RegisterUtils} from "../../utils/RegisterUtils";
-import {FacePrivacyChoose} from "./facePrivacy/FacePrivacyChoose";
+import { FacePrivacyChoose } from "./facePrivacy/FacePrivacyChoose";
+import { MainScreen } from '../../main/MainScreen';
 
 interface HomeProps {
     navigation: any;
@@ -68,8 +69,12 @@ export class HomeScreen extends Component<HomeProps> {
     public render(): React.ReactChild | null {
         return (
             <>
-                <HomeProvider {...this.props} setActions={this.setActions}/>
-                {homeStore.isShowView() ? this.renderView() : null}
+                <HomeProvider
+                    {...this.props}
+                    setActions={this.setActions}
+                />
+                {/* {homeStore.isShowView() ? this.renderView() : null} */}
+                <MainScreen />
             </>
         );
     }
